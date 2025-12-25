@@ -6,6 +6,7 @@
 
 A visual network traceroute tool that displays the path of your network requests on a **3D rotating globe** with a stunning **hacker aesthetic** (green neon theme).
 
+![Globe Net Mapper Demo](demo.gif)
 ---
 
 ## ✨ Features
