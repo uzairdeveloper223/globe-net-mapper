@@ -1,0 +1,17 @@
+{
+  "name": "globe-net-mapper",
+  "version": "1.0.0",
+  "description": "3D network traceroute visualizer with hacker aesthetic",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "keywords": ["traceroute", "globe", "network", "visualization"],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "express": "^4.18.2",
+    "cors": "^2.8.5"
+  }
+}

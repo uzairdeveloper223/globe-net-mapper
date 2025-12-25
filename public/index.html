@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Globe Net Mapper | Network Trace Visualizer</title>
+    <meta name="description" content="Visualize network routes on a 3D globe with hacker aesthetics">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Orbitron:wght@400;700;900&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <!-- Scanline overlay -->
+    <div class="scanlines"></div>
+
+    <!-- Matrix rain background -->
+    <canvas id="matrix-bg"></canvas>
+
+    <!-- Globe container -->
+    <div id="globe-container"></div>
+
+    <!-- Header -->
+    <header class="header">
+        <div class="logo">
+            <span class="logo-icon">◉</span>
+            <h1>GLOBE<span class="highlight">NET</span>MAPPER</h1>
+        </div>
+        <div class="status-indicator">
+            <span class="pulse"></span>
+            <span id="status-text">SYSTEM READY</span>
+        </div>
+    </header>
+
+    <!-- Control Panel -->
+    <div class="control-panel">
+        <div class="panel-header">
+            <span class="terminal-prompt">$</span>
+            <span>TRACE TARGET</span>
+        </div>
+        <form id="trace-form">
+            <div class="input-group">
+                <input type="text" id="domain-input" placeholder="Enter domain (e.g. google.com)" autocomplete="off"
+                    spellcheck="false">
+                <button type="submit" id="trace-btn">
+                    <span class="btn-text">TRACE</span>
+                    <span class="btn-icon">▶</span>
+                </button>
+            </div>
+        </form>
+        <div class="quick-targets">
+            <span>Quick:</span>
+            <button class="quick-btn" data-domain="google.com">Google</button>
+            <button class="quick-btn" data-domain="cloudflare.com">Cloudflare</button>
+            <button class="quick-btn" data-domain="github.com">GitHub</button>
+        </div>
+    </div>
+
+    <!-- Info Panel -->
+    <div class="info-panel" id="info-panel">
+        <div class="panel-header">
+            <span class="terminal-prompt">></span>
+            <span>TRACE OUTPUT</span>
+            <button class="panel-toggle" id="toggle-panel">_</button>
+        </div>
+        <div class="panel-content" id="panel-content">
+            <div class="trace-info" id="trace-info">
+                <p class="waiting-text">Waiting for trace command...</p>
+            </div>
+            <div class="hop-list" id="hop-list"></div>
+        </div>
+    </div>
+
+    <!-- Stats Display -->
+    <div class="stats-panel">
+        <div class="stat">
+            <span class="stat-label">HOPS</span>
+            <span class="stat-value" id="hop-count">0</span>
+        </div>
+        <div class="stat">
+            <span class="stat-label">DISTANCE</span>
+            <span class="stat-value" id="total-distance">0 km</span>
+        </div>
+        <div class="stat">
+            <span class="stat-label">LATENCY</span>
+            <span class="stat-value" id="total-latency">0 ms</span>
+        </div>
+    </div>
+
+    <!-- Loading Overlay -->
+    <div class="loading-overlay" id="loading-overlay">
+        <div class="loading-content">
+            <div class="loading-spinner"></div>
+            <div class="loading-text" id="loading-text">INITIATING TRACE...</div>
+            <div class="loading-progress">
+                <div class="progress-bar" id="progress-bar"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Node Tooltip Dialog -->
+    <div class="node-tooltip" id="node-tooltip">
+        <div class="tooltip-header">
+            <span class="tooltip-icon">◉</span>
+            <span class="tooltip-title">HOP INFO</span>
+            <button class="tooltip-close" id="tooltip-close">×</button>
+        </div>
+        <div class="tooltip-content" id="tooltip-content">
+            <!-- Dynamic content -->
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/globe.gl"></script>
+    <script src="app.js"></script>
+</body>
+
+</html>
